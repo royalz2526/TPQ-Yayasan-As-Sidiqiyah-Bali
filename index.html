@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPQ Yayasan As-Shiddiqiyyah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN -->
+  <div id="loginPage" class="login-body">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="logo-tpq.png" alt="Logo TPQ" onerror="this.style.display='none'; this.parentElement.innerHTML='🕌';" />
+      </div>
+      <div class="login-title">TPQ As-Shiddiqiyyah</div>
+      <div class="login-subtitle">Jl. Gunung Batur, Dauh Waru, Jembrana</div>
+      <div id="loginAlert" class="alert alert-danger hidden"></div>
+      <form id="loginForm">
+        <div class="login-input-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="Masukkan username" required />
+        </div>
+        <div class="login-input-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">Masuk ke Aplikasi</button>
+      </form>
+      <div class="login-footer">Default: admin / admin123</div>
+    </div>
+  </div>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appShell" class="app-shell hidden">
+    <button class="hamburger-btn" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="profil">
+        <div class="avatar">
+          <img src="logo-tpq.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='🕌';" />
+        </div>
+        <div class="nama" id="profilNama">Administrator</div>
+        <div class="peran" id="profilPeran">TPQ As-Shiddiqiyyah</div>
+      </div>
+      <nav>
+        <a data-page="dashboard" class="active" onclick="navigate('dashboard')">🏠 Dashboard</a>
+        <a data-page="santri" onclick="navigate('santri')">👥 Data Santri</a>
+        <a data-page="absensi" onclick="navigate('absensi')">📝 Absensi Santri</a>
+        <a onclick="logout()" style="margin-top:20px; color:#ffb4b4;">🚪 Keluar</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="info" id="topDate"></div>
+      </div>
+
+      <div id="toast" class="alert alert-success hidden"></div>
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard">
+        <div class="welcome-banner">
+          <h1>Ahlan wa Sahlan, <span id="greetName">Admin</span>!</h1>
+          <p>Sistem Administrasi Taman Pendidikan Qur'an Yayasan As-Shiddiqiyyah</p>
+          <div class="date" id="bannerDate"></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card stat-a">
+            <div class="icon-box">👥</div>
+            <div><div class="angka" id="statSantri">0</div><div class="label">Total Santri</div></div>
+          </div>
+          <div class="stat-card stat-b">
+            <div class="icon-box">✅</div>
+            <div><div class="angka" id="statHadir">0</div><div class="label">Hadir Hari Ini</div></div>
+          </div>
+          <div class="stat-card stat-c">
+            <div class="icon-box">📩</div>
+            <div><div class="angka" id="statIzin">0</div><div class="label">Izin / Sakit</div></div>
+          </div>
+          <div class="stat-card stat-d">
+            <div class="icon-box">⚠️</div>
+            <div><div class="angka" id="statAlpa">0</div><div class="label">Alpa</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Absensi Terbaru Hari Ini</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Nama Santri</th><th>Status</th><th>Keterangan</th></tr></thead>
+              <tbody id="recentAbsenBody">
+                <tr><td colspan="3">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA SANTRI -->
+      <section id="page-santri" class="hidden">
+        <div class="panel">
+          <h3>
+            <span>Daftar Santri</span>
+            <button class="btn btn-success btn-sm" onclick="openSantriModal()">+ Tambah Santri</button>
+          </h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>NIS</th><th>Nama</th><th>Jilid/Kelas</th><th>Wali</th><th>No. HP</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="santriBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABSENSI -->
+      <section id="page-absensi" class="hidden">
+        <div class="panel">
+          <h3>Input Absensi Harian</h3>
+          <form id="absensiForm">
+            <label>Tanggal</label>
+            <input type="date" id="absTanggal" required />
+            <label>Pilih Santri</label>
+            <select id="absSantri" required></select>
+            <label>Status</label>
+            <select id="absStatus">
+              <option value="Hadir">Hadir</option>
+              <option value="Izin">Izin</option>
+              <option value="Sakit">Sakit</option>
+              <option value="Alpa">Alpa</option>
+            </select>
+            <label>Keterangan (opsional)</label>
+            <input type="text" id="absKet" placeholder="Catatan singkat" />
+            <button type="submit" class="btn btn-success">Simpan Absensi</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Riwayat Absensi</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Nama</th><th>Status</th><th>Keterangan</th></tr></thead>
+              <tbody id="absensiBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV MOBILE -->
+    <nav class="mh-bottom-nav">
+      <a data-page="dashboard" class="active" onclick="navigate('dashboard')"><span>🏠</span>Home</a>
+      <a data-page="santri" onclick="navigate('santri')"><span>👥</span>Santri</a>
+      <a data-page="absensi" onclick="navigate('absensi')"><span>📝</span>Absensi</a>
+      <a onclick="logout()"><span>🚪</span>Keluar</a>
+    </nav>
+  </div>
+
+  <!-- MODAL SANTRI -->
+  <div class="modal" id="santriModal">
+    <div class="modal-card">
+      <h3 id="modalSantriTitle">Tambah Santri</h3>
+      <form id="santriForm">
+        <input type="hidden" id="sId" />
+        <label>NIS</label><input type="text" id="sNis" required />
+        <label>Nama Lengkap</label><input type="text" id="sNama" required />
+        <label>Jilid / Kelas</label><input type="text" id="sKelas" placeholder="Contoh: Jilid 3 / Al-Quran" required />
+        <label>Nama Wali</label><input type="text" id="sWali" />
+        <label>No. HP Wali</label><input type="text" id="sHp" />
+        <label>Status</label>
+        <select id="sStatus"><option>Aktif</option><option>Nonaktif</option></select>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-success">Simpan</button>
+          <button type="button" class="btn btn-outline" onclick="closeSantriModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
