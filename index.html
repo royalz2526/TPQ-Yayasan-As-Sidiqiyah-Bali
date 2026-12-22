@@ -4,154 +4,277 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TPQ Yayasan As-Shiddiqiyyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --hijau-tua: #0f2e1c; --hijau: #1b5e20; --hijau-terang: #2e7d32; --aksen: #34a853;
-      --emas: #d4a017; --bg: #f2f6f3; --putih: #ffffff; --teks: #17251c; --teks-lembut: #64746a;
-      --border: rgba(15, 46, 28, 0.09); --shadow: 0 4px 20px rgba(15, 46, 28, 0.05);
-      --shadow-lift: 0 12px 28px rgba(15, 46, 28, 0.13);
-      --radius: 16px; --radius-sm: 10px; --radius-lg: 20px;
+      --emerald-950: #081c12;
+      --emerald-900: #0b2618;
+      --emerald-800: #14532d;
+      --emerald-700: #166534;
+      --gold: #c9a227;
+      --gold-soft: #f9f3e3;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #111c16;
+      --text-muted: #5c6b62;
+      --border: rgba(11, 38, 24, 0.08);
+      --border-strong: rgba(11, 38, 24, 0.14);
+      --shadow-sm: 0 1px 3px rgba(11, 38, 24, 0.04), 0 4px 14px rgba(11, 38, 24, 0.03);
+      --shadow-lift: 0 10px 24px rgba(11, 38, 24, 0.09);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --radius-lg: 16px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(52, 168, 83, 0.10), transparent 36%),
-        radial-gradient(circle at 88% 92%, rgba(212, 160, 23, 0.09), transparent 36%),
+        radial-gradient(circle at 10% 0%, rgba(20, 83, 45, 0.05), transparent 40%),
+        radial-gradient(circle at 95% 100%, rgba(201, 162, 39, 0.06), transparent 40%),
         var(--bg);
-      color: var(--teks); min-height: 100vh; line-height: 1.55;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    .hidden { display: none !important; }
-    .hover-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .hover-lift:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
 
+    .hidden { display: none !important; }
+    .svg-ico { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+    .svg-ico-lg { width: 22px; height: 22px; }
+
+    .hover-lift { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
+
+    /* LOGIN (EXECUTIVE GLASS) */
     .login-body {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at 20% 20%, rgba(212,160,23,0.22), transparent 32%),
-                  radial-gradient(circle at 80% 15%, rgba(52,168,83,0.35), transparent 38%),
-                  linear-gradient(135deg, #07190e 0%, #0f2e1c 50%, #1b5e20 100%);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(201, 162, 39, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 85%, rgba(22, 101, 52, 0.38), transparent 42%),
+        linear-gradient(145deg, #06140c 0%, #0b2618 55%, #14532d 100%);
     }
     .login-card {
-      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      width: 100%; max-width: 400px; border-radius: var(--radius-lg); padding: 36px 32px;
-      border: 1px solid rgba(255,255,255,0.65); border-top: 4px solid var(--emas);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      width: 100%; max-width: 400px; border-radius: var(--radius-lg); padding: 38px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.6); border-top: 3px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
     }
-    .login-logo { width: 86px; height: 86px; margin: 0 auto 14px; border-radius: 50%; background: #fff; padding: 6px; box-shadow: 0 8px 24px rgba(15,46,28,0.22); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .login-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .login-title { text-align: center; font-size: 21px; font-weight: 800; color: var(--hijau-tua); }
-    .login-subtitle { text-align: center; font-size: 13px; color: var(--teks-lembut); margin: 4px 0 24px; }
-    .login-btn { width: 100%; padding: 13px; border: none; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--hijau), var(--aksen)); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(27,94,32,0.3); }
+    .login-logo {
+      width: 80px; height: 80px; margin: 0 auto 14px; border-radius: 50%;
+      background: #fff; padding: 6px; border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 20px rgba(11, 38, 24, 0.14);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .login-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .login-title { text-align: center; font-size: 19px; font-weight: 800; color: var(--emerald-900); letter-spacing: -0.02em; }
+    .login-subtitle { text-align: center; font-size: 12.5px; color: var(--text-muted); margin: 4px 0 24px; }
+    .login-btn {
+      width: 100%; padding: 12px; border: none; border-radius: var(--radius-sm);
+      background: var(--emerald-900); color: #fff; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+    }
+    .login-btn:hover { background: var(--emerald-800); transform: translateY(-1px); }
 
+    /* APP SHELL & SIDEBAR */
     .app-shell { display: flex; min-height: 100vh; }
-    .sidebar { width: 260px; height: 100vh; position: fixed; top: 0; left: 0; background: linear-gradient(180deg, #091c11 0%, #0f2e1c 58%, #0b2214 100%); color: #fff; display: flex; flex-direction: column; overflow-y: auto; z-index: 260; transition: transform 0.3s ease; }
-    .sidebar .profil { text-align: center; padding: 24px 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .sidebar .profil .avatar { width: 70px; height: 70px; border-radius: 50%; background: #fff; margin: 0 auto 10px; padding: 5px; border: 2px solid rgba(212,160,23,0.78); overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .sidebar .profil .avatar img { width: 100%; height: 100%; object-fit: contain; }
-    .sidebar .profil .nama { font-weight: 700; font-size: 14px; }
-    .sidebar .profil .peran { font-size: 10.5px; color: rgba(255,255,255,0.62); text-transform: uppercase; letter-spacing: 1px; }
+    .sidebar {
+      width: 262px; height: 100vh; position: fixed; top: 0; left: 0;
+      background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 100%);
+      color: #fff; display: flex; flex-direction: column; overflow-y: auto; z-index: 260;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s ease;
+    }
+    .sidebar .profil { text-align: center; padding: 24px 18px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .sidebar .profil .avatar {
+      width: 64px; height: 64px; border-radius: 50%; background: #fff;
+      margin: 0 auto 10px; padding: 4px; border: 2px solid rgba(201, 162, 39, 0.7);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .sidebar .profil .avatar img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .sidebar .profil .nama { font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em; }
+    .sidebar .profil .peran { font-size: 10.5px; color: rgba(201, 162, 39, 0.9); text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; margin-top: 2px; }
+
     .sidebar nav { flex: 1; padding: 10px 12px 24px; }
-    .sidebar nav .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.42); padding: 12px 14px 4px; }
-    .sidebar nav a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.75); text-decoration: none; padding: 9.5px 14px; margin: 2px 0; font-size: 13.5px; border-radius: 12px; cursor: pointer; transition: 0.2s; }
-    .sidebar nav a:hover { background: rgba(255,255,255,0.09); color: #fff; transform: translateX(3px); }
-    .sidebar nav a.active { background: linear-gradient(90deg, var(--aksen), var(--hijau-terang)); color: #fff; font-weight: 600; box-shadow: 0 6px 16px rgba(52,168,83,0.34); }
+    .sidebar nav .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.36); font-weight: 600; padding: 14px 12px 5px; }
+    .sidebar nav a {
+      display: flex; align-items: center; gap: 11px; color: rgba(255, 255, 255, 0.68);
+      text-decoration: none; padding: 9px 12px; margin: 2px 0; font-size: 13px; font-weight: 500;
+      border-radius: 10px; cursor: pointer; transition: all 0.18s ease; border-left: 2px solid transparent;
+    }
+    .sidebar nav a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .sidebar nav a.active {
+      background: rgba(255, 255, 255, 0.11); color: #fff; font-weight: 600;
+      border-left-color: var(--gold);
+    }
+    .sidebar nav a.active .svg-ico { color: var(--gold); }
+    .sidebar nav a.logout-link { margin-top: 12px; color: rgba(252, 165, 165, 0.88); }
+    .sidebar nav a.logout-link:hover { background: rgba(220, 38, 38, 0.16); color: #fecaca; }
 
-    .content { flex: 1; margin-left: 260px; padding: 20px 28px 40px; min-height: 100vh; max-width: calc(100% - 260px); }
+    /* MAIN CONTENT & TOPBAR */
+    .content { flex: 1; margin-left: 262px; padding: 20px 28px 40px; min-height: 100vh; max-width: calc(100% - 262px); }
     .topbar {
-      position: sticky; top: 12px; z-index: 120; display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 20px; padding: 12px 20px; background: rgba(255,255,255,0.72);
+      position: sticky; top: 12px; z-index: 120;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.7); border-radius: var(--radius); box-shadow: 0 6px 22px rgba(15,46,28,0.06);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
     }
-    .topbar h2 { font-size: 20px; color: var(--hijau-tua); font-weight: 800; }
-    .topbar .info { font-size: 12.5px; color: var(--teks-lembut); }
+    .topbar h2 { font-size: 18px; color: var(--emerald-900); font-weight: 800; letter-spacing: -0.02em; }
+    .topbar .info { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-    .bento-top { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
+    /* BENTO DASHBOARD */
+    .bento-top { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px; }
     .welcome-banner {
-      background: radial-gradient(circle at 90% 15%, rgba(212,160,23,0.28), transparent 40%), linear-gradient(125deg, #091c11 0%, var(--hijau) 58%, var(--aksen) 100%);
-      border-radius: var(--radius-lg); padding: 26px 28px; color: #fff; border-left: 5px solid var(--emas);
-      box-shadow: 0 10px 28px rgba(15,46,28,0.18); display: flex; flex-direction: column; justify-content: center;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(201, 162, 39, 0.18), transparent 42%),
+        linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 65%, var(--emerald-800) 100%);
+      border-radius: var(--radius-lg); padding: 24px 28px; color: #fff;
+      border-left: 3px solid var(--gold); box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: center;
     }
-    .welcome-banner h1 { font-size: 21px; font-weight: 800; }
-    .welcome-banner p { margin-top: 4px; opacity: 0.9; font-size: 13px; }
-    .welcome-banner .date { font-size: 11.5px; margin-top: 12px; display: inline-block; width: fit-content; background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 20px; }
+    .welcome-banner h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .welcome-banner p { margin-top: 4px; color: rgba(255, 255, 255, 0.78); font-size: 13px; }
+    .welcome-banner .date {
+      font-size: 11px; margin-top: 14px; display: inline-block; width: fit-content;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 11px; border-radius: 20px; color: rgba(255, 255, 255, 0.9);
+    }
+
     .quick-scan-card {
-      background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.8); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .qs-head { display: flex; align-items: center; gap: 12px; }
-    .qs-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .qs-head { display: flex; align-items: center; gap: 14px; }
+    .qs-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #eef4f0; color: var(--emerald-800); border: 1px solid rgba(20, 83, 45, 0.1);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .qs-head h4 { font-size: 14px; font-weight: 700; color: var(--emerald-900); }
+    .qs-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-    .stat-card { background: var(--putih); border-radius: var(--radius); padding: 18px; display: flex; align-items: center; gap: 13px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .stat-card .icon-box { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
-    .stat-card .angka { font-size: 22px; font-weight: 800; line-height: 1.1; color: var(--hijau-tua); }
-    .stat-card .label { font-size: 12px; color: var(--teks-lembut); margin-top: 2px; }
-    .stat-a .icon-box { background: #e3f2ec; color: #1b5e20; }
-    .stat-b .icon-box { background: #e8f5e9; color: #2e7d32; }
-    .stat-c .icon-box { background: #e3f2fd; color: #1565c0; }
-    .stat-d .icon-box { background: #fff8e1; color: #b45309; }
+    /* STAT CARDS */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--surface); border-radius: var(--radius); padding: 18px;
+      display: flex; align-items: center; gap: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .stat-card .icon-box {
+      width: 44px; height: 44px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stat-card .angka { font-size: 21px; font-weight: 800; line-height: 1.15; color: var(--emerald-900); letter-spacing: -0.02em; }
+    .stat-card .label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .stat-a .icon-box { background: #eef4f0; color: #14532d; }
+    .stat-b .icon-box { background: #edf7f1; color: #15803d; }
+    .stat-c .icon-box { background: #f0f4f8; color: #1e3a5f; }
+    .stat-d .icon-box { background: var(--gold-soft); color: #9a7410; }
 
-    .panel { background: var(--putih); border-radius: var(--radius); padding: 20px 22px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 18px; }
-    .panel h3 { font-size: 15.5px; color: var(--hijau-tua); font-weight: 800; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    /* PANELS & TABLES */
+    .panel {
+      background: var(--surface); border-radius: var(--radius); padding: 20px 22px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+    .panel h3 {
+      font-size: 15px; color: var(--emerald-900); font-weight: 700; letter-spacing: -0.01em;
+      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .table-scroll { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); }
-    table { width: 100%; border-collapse: collapse; background: #fff; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #edf2ef; font-size: 13px; }
-    th { background: #f4f8f5; color: var(--hijau-tua); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-    tr:hover td { background: #f8fbf9; }
+    .table-scroll { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid #edf1ee; font-size: 13px; }
+    th { background: #f8faf9; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f9fbfa; }
 
-    .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .status-hadir { background: #e8f5e9; color: #1b5e20; }
-    .status-izin { background: #e3f2fd; color: #1565c0; }
-    .status-sakit { background: #fff8e1; color: #b45309; }
-    .status-alpa { background: #ffebee; color: #c62828; }
+    /* SOFT PILL BADGES */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
+    }
+    .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-hadir { background: #ecfdf3; color: #166534; }
+    .status-izin { background: #eff6ff; color: #1d4ed8; }
+    .status-sakit { background: #fffbeb; color: #b45309; }
+    .status-alpa { background: #fef2f2; color: #b91c1c; }
 
-    input, select, textarea { padding: 10px 12px; border: 1.5px solid #dce5df; border-radius: var(--radius-sm); font-size: 13.5px; width: 100%; margin: 4px 0 12px; outline: none; background: #fff; }
-    input:focus, select:focus, textarea:focus { border-color: var(--aksen); box-shadow: 0 0 0 3px rgba(52,168,83,0.12); }
-    label { font-size: 12px; font-weight: 600; color: var(--teks); display: block; }
+    /* FORMS & BUTTONS */
+    input, select, textarea {
+      padding: 9.5px 12px; border: 1px solid #d5ddd8; border-radius: var(--radius-sm);
+      font-size: 13px; font-family: inherit; width: 100%; margin: 4px 0 12px; outline: none; background: #fff;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--emerald-800); box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.1); }
+    label { font-size: 12px; font-weight: 600; color: var(--text); display: block; }
 
-    .btn { background: var(--hijau-tua); color: #fff; border: none; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
-    .btn:hover { background: var(--hijau); transform: translateY(-2px); }
-    .btn-success { background: linear-gradient(135deg, var(--hijau), var(--aksen)); }
-    .btn-danger { background: #c62828; }
-    .btn-outline { background: transparent; color: var(--hijau-tua); border: 1.5px solid #c6d4cc; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn {
+      background: var(--emerald-900); color: #fff; border: 1px solid transparent;
+      padding: 8.5px 15px; border-radius: var(--radius-sm); font-size: 12.5px; font-family: inherit;
+      cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--emerald-800); transform: translateY(-1px); }
+    .btn-success { background: var(--emerald-800); }
+    .btn-success:hover { background: var(--emerald-700); }
+    .btn-danger { background: #b91c1c; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-outline { background: #fff; color: var(--emerald-900); border: 1px solid #cbd5cf; }
+    .btn-outline:hover { background: #f4f7f5; border-color: var(--emerald-800); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; gap: 5px; }
 
-    .alert { padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 13px; }
-    .alert-danger { background: #ffebee; border: 1px solid #ef9a9a; color: #b71c1c; }
-    .alert-success { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
-    .alert-warning { background: #fff8e1; border: 1px solid #ffe082; color: #e65100; }
+    .alert { padding: 11px 14px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 13px; font-weight: 500; }
+    .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-success { background: #ecfdf3; border: 1px solid #bbf7d0; color: #166534; }
+    .alert-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(9,28,17,0.5); z-index: 999; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(5px); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(8, 28, 18, 0.52); z-index: 999; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px); }
     .modal.show { display: flex; }
-    .modal-card { background: #fff; padding: 24px; border-radius: var(--radius-lg); max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .modal-card { background: #fff; padding: 24px; border-radius: var(--radius-lg); max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
-    .qr-card-preview { border: 2px solid var(--hijau-tua); border-radius: 14px; padding: 18px; text-align: center; background: #fff; max-width: 300px; margin: 0 auto 14px; }
-    .qr-box { display: flex; justify-content: center; margin: 10px 0; }
+    .qr-card-preview { border: 1.5px solid var(--emerald-900); border-radius: 12px; padding: 20px; text-align: center; background: #fff; max-width: 300px; margin: 0 auto 14px; }
+    .qr-box { display: flex; justify-content: center; margin: 12px 0; }
     #qrReader { width: 100%; max-width: 380px; margin: 0 auto 12px; border-radius: 12px; overflow: hidden; }
 
-    .hamburger-btn { display: none; position: fixed; top: 14px; right: 14px; z-index: 300; width: 42px; height: 42px; background: rgba(255,255,255,0.88); backdrop-filter: blur(10px); color: var(--hijau-tua); border: 1px solid rgba(15,46,28,0.12); border-radius: 12px; font-size: 20px; align-items: center; justify-content: center; cursor: pointer; }
-    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 250; }
+    /* MOBILE NAV */
+    .hamburger-btn {
+      display: none; position: fixed; top: 14px; right: 14px; z-index: 300;
+      width: 42px; height: 42px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      color: var(--emerald-900); border: 1px solid var(--border-strong); border-radius: 11px;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 250; }
     .sidebar-overlay.show { display: block; }
     .mh-bottom-nav {
       display: none; position: fixed; bottom: 10px; left: 12px; right: 12px;
-      background: rgba(255,255,255,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.75); border-radius: 18px; justify-content: space-around; padding: 8px 4px; z-index: 200;
-      box-shadow: 0 8px 28px rgba(15,46,28,0.14);
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong); border-radius: 16px; justify-content: space-around;
+      padding: 6px 4px; z-index: 200; box-shadow: 0 10px 28px rgba(11, 38, 24, 0.14);
     }
-    .mh-bottom-nav a { text-decoration: none; color: var(--teks-lembut); font-size: 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 10px; border-radius: 12px; }
-    .mh-bottom-nav a.active { color: var(--hijau-tua); background: rgba(52,168,83,0.14); font-weight: 700; }
+    .mh-bottom-nav a {
+      text-decoration: none; color: var(--text-muted); font-size: 10.5px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; padding: 6px 12px; border-radius: 11px; transition: 0.18s;
+    }
+    .mh-bottom-nav a.active { color: var(--emerald-900); background: #eef4f0; font-weight: 700; }
 
     @media (max-width: 960px) { .bento-top { grid-template-columns: 1fr; } .stat-grid { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
       .hamburger-btn { display: flex; }
-      .sidebar { transform: translateX(100%); left: auto; right: 0; width: 260px; }
+      .sidebar { transform: translateX(100%); left: auto; right: 0; width: 262px; }
       .sidebar.mobile-open { transform: translateX(0); }
       .content { margin-left: 0; max-width: 100%; padding: 14px; padding-top: 66px; padding-bottom: 92px; }
       .topbar { position: static; } .topbar .info { display: none; } .mh-bottom-nav { display: flex; }
@@ -159,6 +282,7 @@
     @media print {
       .sidebar, .topbar, .hamburger-btn, .mh-bottom-nav, .btn { display: none !important; }
       .content { margin: 0; max-width: 100%; padding: 10px; }
+      .panel, .stat-card { box-shadow: none; border: 1px solid #ddd; }
     }
   </style>
 </head>
@@ -167,7 +291,9 @@
   <!-- LOGIN -->
   <div id="loginPage" class="login-body">
     <div class="login-card">
-      <div class="login-logo"><img src="logo-tpq.jpeg" alt="Logo TPQ" onerror="this.style.display='none'; this.parentElement.innerHTML='🕌';" /></div>
+      <div class="login-logo">
+        <img src="logo-tpq.jpeg" alt="Logo TPQ" onerror="this.style.display='none';" />
+      </div>
       <div class="login-title">TPQ As-Shiddiqiyyah</div>
       <div class="login-subtitle">Jl. Gunung Batur, Dauh Waru, Jembrana</div>
       <div id="loginAlert" class="alert alert-danger hidden"></div>
@@ -181,36 +307,86 @@
 
   <!-- APP SHELL -->
   <div id="appShell" class="app-shell hidden">
-    <button class="hamburger-btn" onclick="toggleSidebar()">☰</button>
+    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+      <svg class="svg-ico" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <aside class="sidebar" id="sidebar">
       <div class="profil">
-       <div class="avatar"><img src="logo-tpq.jpeg" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='🕌';" /></div>
+        <div class="avatar"><img src="logo-tpq.jpeg" alt="Logo TPQ" onerror="this.style.display='none';" /></div>
         <div class="nama" id="profilNama">Pengguna</div>
         <div class="peran" id="profilPeran">Role</div>
       </div>
       <nav>
-        <a data-page="dashboard" class="active" onclick="navigate('dashboard')">🏠 Dashboard</a>
+        <a data-page="dashboard" class="active" onclick="navigate('dashboard')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
         <div class="nav-label">Master Data</div>
-        <a data-page="santri" onclick="navigate('santri')">👥 Data Santri & QR</a>
-        <a data-page="ustadz" onclick="navigate('ustadz')">🧑‍🏫 Data Ustadz</a>
-        <a data-page="kelas" onclick="navigate('kelas')">📚 Kelas & Jadwal</a>
+        <a data-page="santri" onclick="navigate('santri')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Data Santri & QR</span>
+        </a>
+        <a data-page="ustadz" onclick="navigate('ustadz')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Data Ustadz</span>
+        </a>
+        <a data-page="kelas" onclick="navigate('kelas')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Kelas & Jadwal</span>
+        </a>
         <div class="nav-label">Absensi</div>
-        <a data-page="absensi" onclick="navigate('absensi')">📷 Absensi Santri (QR/Manual)</a>
-        <a data-page="absensi-ustadz" onclick="navigate('absensi-ustadz')">✅ Absensi Ustadz</a>
+        <a data-page="absensi" onclick="navigate('absensi')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          <span>Absensi Santri</span>
+        </a>
+        <a data-page="absensi-ustadz" onclick="navigate('absensi-ustadz')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Absensi Ustadz</span>
+        </a>
         <div class="nav-label">Akademik & Keuangan</div>
-        <a data-page="prestasi" onclick="navigate('prestasi')">📖 Buku Prestasi</a>
-        <a data-page="spp" onclick="navigate('spp')">💳 SPP & Tunggakan</a>
-        <a data-page="kas" onclick="navigate('kas')">💰 Kas & Infaq</a>
-        <a data-page="tabungan" onclick="navigate('tabungan')">🏦 Tabungan Santri</a>
+        <a data-page="prestasi" onclick="navigate('prestasi')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Buku Prestasi</span>
+        </a>
+        <a data-page="spp" onclick="navigate('spp')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>SPP & Tunggakan</span>
+        </a>
+        <a data-page="kas" onclick="navigate('kas')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <span>Kas & Infaq</span>
+        </a>
+        <a data-page="tabungan" onclick="navigate('tabungan')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          <span>Tabungan Santri</span>
+        </a>
         <div class="nav-label">Sistem</div>
-        <a data-page="laporan" onclick="navigate('laporan')">🖨️ Laporan Cetak PDF</a>
-        <a data-page="pengaturan" onclick="navigate('pengaturan')">⚙️ Tahun Ajaran & Backup</a>
-        <a data-page="users" id="navUsers" onclick="navigate('users')">👤 Hak Akses Pengguna</a>
-        <a data-page="password" onclick="navigate('password')">🔐 Ganti Password</a>
-        <a id="btnInstallApp" class="hidden" onclick="installPwa()">📲 Pasang ke Layar HP</a>
-        <a onclick="logout()" style="margin-top:12px; color:#ffb4b4;">🚪 Keluar</a>
+        <a data-page="laporan" onclick="navigate('laporan')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Laporan Cetak PDF</span>
+        </a>
+        <a data-page="pengaturan" onclick="navigate('pengaturan')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Tahun Ajaran & Backup</span>
+        </a>
+        <a data-page="users" id="navUsers" onclick="navigate('users')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Hak Akses Pengguna</span>
+        </a>
+        <a data-page="password" onclick="navigate('password')">
+          <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Ganti Password</span>
+        </a>
+        <a id="btnInstallApp" class="hidden" onclick="installPwa()">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Pasang ke Layar HP</span>
+        </a>
+        <a class="logout-link" onclick="logout()">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Keluar</span>
+        </a>
       </nav>
     </aside>
 
@@ -225,20 +401,43 @@
       <section id="page-dashboard">
         <div class="bento-top">
           <div class="welcome-banner hover-lift">
-            <h1>Ahlan wa Sahlan, <span id="greetName"></span>!</h1>
+            <h1>Ahlan wa Sahlan, <span id="greetName"></span></h1>
             <p>Sistem Administrasi Taman Pendidikan Qur'an Yayasan As-Shiddiqiyyah</p>
             <div class="date" id="bannerDate"></div>
           </div>
           <div class="quick-scan-card hover-lift">
-            <div class="qs-head"><div class="qs-icon">📷</div><div><h4>Absensi Cepat QR</h4><p>Scan kartu QR santri lewat kamera HP</p></div></div>
-            <button class="btn btn-success" style="width:100%;" onclick="navigate('absensi')">Buka Scanner QR</button>
+            <div class="qs-head">
+              <div class="qs-icon">
+                <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              </div>
+              <div>
+                <h4>Absensi Cepat QR</h4>
+                <p>Pindai kartu QR santri melalui kamera perangkat</p>
+              </div>
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="navigate('absensi')">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Buka Scanner QR</span>
+            </button>
           </div>
         </div>
         <div class="stat-grid">
-          <div class="stat-card stat-a hover-lift"><div class="icon-box">👥</div><div><div class="angka" id="statSantri">0</div><div class="label">Santri Aktif</div></div></div>
-          <div class="stat-card stat-b hover-lift"><div class="icon-box">✅</div><div><div class="angka" id="statHadir">0</div><div class="label">Hadir Hari Ini</div></div></div>
-          <div class="stat-card stat-c hover-lift"><div class="icon-box">🧑‍🏫</div><div><div class="angka" id="statUstadz">0</div><div class="label">Total Ustadz</div></div></div>
-          <div class="stat-card stat-d hover-lift"><div class="icon-box">📚</div><div><div class="angka" id="statKelas">0</div><div class="label">Total Kelas</div></div></div>
+          <div class="stat-card stat-a hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><div class="angka" id="statSantri">0</div><div class="label">Santri Aktif</div></div>
+          </div>
+          <div class="stat-card stat-b hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div><div class="angka" id="statHadir">0</div><div class="label">Hadir Hari Ini</div></div>
+          </div>
+          <div class="stat-card stat-c hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div><div class="angka" id="statUstadz">0</div><div class="label">Total Ustadz</div></div>
+          </div>
+          <div class="stat-card stat-d hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+            <div><div class="angka" id="statKelas">0</div><div class="label">Total Kelas</div></div>
+          </div>
         </div>
         <div class="panel">
           <h3>Absensi Santri Hari Ini</h3>
@@ -384,9 +583,18 @@
       <!-- KAS & INFAQ -->
       <section id="page-kas" class="hidden">
         <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
-          <div class="stat-card stat-a hover-lift"><div class="icon-box">⬇️</div><div><div class="angka" id="kasMasuk">Rp 0</div><div class="label">Total Masuk</div></div></div>
-          <div class="stat-card stat-d hover-lift"><div class="icon-box">⬆️</div><div><div class="angka" id="kasKeluar">Rp 0</div><div class="label">Total Keluar</div></div></div>
-          <div class="stat-card stat-c hover-lift"><div class="icon-box">💰</div><div><div class="angka" id="kasSaldo">Rp 0</div><div class="label">Saldo Kas</div></div></div>
+          <div class="stat-card stat-a hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+            <div><div class="angka" id="kasMasuk">Rp 0</div><div class="label">Total Masuk</div></div>
+          </div>
+          <div class="stat-card stat-d hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></div>
+            <div><div class="angka" id="kasKeluar">Rp 0</div><div class="label">Total Keluar</div></div>
+          </div>
+          <div class="stat-card stat-c hover-lift">
+            <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div>
+            <div><div class="angka" id="kasSaldo">Rp 0</div><div class="label">Saldo Kas</div></div>
+          </div>
         </div>
         <div class="panel">
           <h3>Input Kas / Infaq Operasional</h3>
@@ -440,10 +648,22 @@
         <div class="panel">
           <h3>Ringkasan Laporan Lembaga <button class="btn btn-sm btn-success" onclick="window.print()">Cetak / Simpan PDF</button></h3>
           <div class="stat-grid">
-            <div class="stat-card stat-a hover-lift"><div class="icon-box">👥</div><div><div class="angka" id="lapSantri">0</div><div class="label">Santri Aktif</div></div></div>
-            <div class="stat-card stat-b hover-lift"><div class="icon-box">💳</div><div><div class="angka" id="lapSpp">Rp 0</div><div class="label">Total SPP</div></div></div>
-            <div class="stat-card stat-c hover-lift"><div class="icon-box">⬇️</div><div><div class="angka" id="lapKasMasuk">Rp 0</div><div class="label">Kas Masuk</div></div></div>
-            <div class="stat-card stat-d hover-lift"><div class="icon-box">💰</div><div><div class="angka" id="lapKasSaldo">Rp 0</div><div class="label">Saldo Kas</div></div></div>
+            <div class="stat-card stat-a hover-lift">
+              <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <div><div class="angka" id="lapSantri">0</div><div class="label">Santri Aktif</div></div>
+            </div>
+            <div class="stat-card stat-b hover-lift">
+              <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              <div><div class="angka" id="lapSpp">Rp 0</div><div class="label">Total SPP</div></div>
+            </div>
+            <div class="stat-card stat-c hover-lift">
+              <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+              <div><div class="angka" id="lapKasMasuk">Rp 0</div><div class="label">Kas Masuk</div></div>
+            </div>
+            <div class="stat-card stat-d hover-lift">
+              <div class="icon-box"><svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div>
+              <div><div class="angka" id="lapKasSaldo">Rp 0</div><div class="label">Saldo Kas</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -469,8 +689,11 @@
               <label>Tahun Ajaran</label><input type="text" id="naikTa" value="2026/2027" required />
               <button type="submit" class="btn btn-success">Proses Kenaikan</button>
             </form>
-            <hr style="margin:14px 0; border:none; border-top:1px solid #eee;" />
-            <button class="btn btn-outline" type="button" onclick="downloadBackup()">⬇️ Download Backup JSON</button>
+            <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+            <button class="btn btn-outline" type="button" onclick="downloadBackup()">
+              <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Backup JSON</span>
+            </button>
           </div>
         </div>
         <div class="panel">
@@ -516,12 +739,28 @@
       </section>
     </main>
 
+    <!-- MOBILE BOTTOM NAV (MONOCHROME SVG) -->
     <nav class="mh-bottom-nav">
-      <a data-page="dashboard" class="active" onclick="navigate('dashboard')"><span>🏠</span>Home</a>
-      <a data-page="santri" onclick="navigate('santri')"><span>👥</span>Santri</a>
-      <a data-page="absensi" onclick="navigate('absensi')"><span>📷</span>Absen</a>
-      <a data-page="spp" onclick="navigate('spp')"><span>💳</span>SPP</a>
-      <a onclick="logout()"><span>🚪</span>Keluar</a>
+      <a data-page="dashboard" class="active" onclick="navigate('dashboard')">
+        <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Home</span>
+      </a>
+      <a data-page="santri" onclick="navigate('santri')">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Santri</span>
+      </a>
+      <a data-page="absensi" onclick="navigate('absensi')">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span>Absen</span>
+      </a>
+      <a data-page="spp" onclick="navigate('spp')">
+        <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>SPP</span>
+      </a>
+      <a onclick="logout()">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Keluar</span>
+      </a>
     </nav>
   </div>
 
@@ -538,7 +777,7 @@
     </form></div></div>
 
   <div class="modal" id="qrModal"><div class="modal-card"><h3>Kartu QR Santri</h3>
-    <div id="printQrArea"><div class="qr-card-preview"><h4>TPQ Yayasan As-Shiddiqiyyah</h4><div style="font-size:11px;color:#555;margin-bottom:8px;">Jl. Gunung Batur, Dauh Waru, Jembrana</div><div id="qrCanvas" class="qr-box"></div><div style="font-weight:800;" id="qrNama"></div><div style="font-size:12px;color:#555;" id="qrInfo"></div></div></div>
+    <div id="printQrArea"><div class="qr-card-preview"><h4>TPQ Yayasan As-Shiddiqiyyah</h4><div style="font-size:11px;color:#5c6b62;margin-bottom:8px;">Jl. Gunung Batur, Dauh Waru, Jembrana</div><div id="qrCanvas" class="qr-box"></div><div style="font-weight:800;color:#0b2618;" id="qrNama"></div><div style="font-size:12px;color:#5c6b62;" id="qrInfo"></div></div></div>
     <div class="btn-row" style="justify-content:center;"><button class="btn btn-success" onclick="window.print()">Cetak Kartu</button><button class="btn btn-outline" onclick="closeModal('qrModal')">Tutup</button></div></div></div>
 
   <div class="modal" id="ustadzModal"><div class="modal-card"><h3 id="modalUstadzTitle">Tambah Ustadz</h3>
